@@ -1,0 +1,41 @@
+{{ $home := cond .IsHome "" "/" }}
+{{ $contact := cond (eq .Section "websites") "/?service=websites#contact" (print $home "#contact") }}
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="{{ $home }}#top" aria-label="Rowan Grove IT home">
+      <img src="/assets/logo.svg?v=rowan-grove-brand-2" alt="Rowan Grove IT" width="260" height="57">
+    </a>
+    <nav class="links" id="navigation" aria-label="Main">
+      <a href="{{ $home }}#services">Services</a>
+      <a href="/websites/" {{ if eq .Section "websites" }}aria-current="page"{{ end }}>Websites</a>
+      <a href="{{ $home }}#about">Why us</a>
+      <a href="{{ $home }}#consulting">Consulting</a>
+    </nav>
+    <a class="btn primary" href="{{ $contact }}">Get in touch {{ partial "icon.html" "arrow" }}</a>
+    <button class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden><span></span><span></span></button>
+  </div>
+</header>
+<script>
+  (() => {
+    const menu = document.querySelector('.menu');
+    const links = document.getElementById('navigation');
+    const setOpen = open => {
+      menu.setAttribute('aria-expanded', String(open));
+      links.classList.toggle('open',open);
+    };
+    menu.hidden = false;
+    menu.addEventListener('click', () => {
+      const open = !links.classList.contains('open');
+      setOpen(open);
+      if (open) links.querySelector('a').focus({preventScroll:true});
+    });
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && links.classList.contains('open')) {
+        setOpen(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('focusin', e => { if (!e.target.closest('.header')) setOpen(false); });
+  })();
+</script>
