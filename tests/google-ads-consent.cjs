@@ -95,7 +95,13 @@ const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':
     await p.locator('[name=message]').fill('A local intercepted test of the enquiry form.');
     await p.route('**/api/contact',async route=>{assert.ok(route.request().postDataJSON().message.startsWith('Service: Small Business Websites'));await route.fulfill({status:200,contentType:'application/json',body:'{"sent":true,"message":"Test success"}'});});
     await p.getByRole('button',{name:'Send enquiry',exact:true}).click();await p.locator('.form-status.success').waitFor();
-    assert.equal(requests.length,0);assert.equal(await p.getByRole('link',{name:'Message on WhatsApp'}).getAttribute('href'),'https://wa.me/447947780155');
+    assert.equal(requests.length,0);
+    for (const area of ['.hero','#contact']) {
+      const whatsapp = p.locator(area).getByRole('link',{name:'Message on WhatsApp'});
+      assert.equal(await whatsapp.getAttribute('href'),'https://wa.me/447947780155');
+    }
+    assert.equal(await p.locator('.hero a[href^="tel:"]').count(),0);
+    assert.equal(await p.locator('#contact a[href^="tel:"]').getAttribute('href'),'tel:+447947780155');
     assert.ok(!(await queue(p)).some(x=>x[0]==='event'));
     await c.close();console.log('PASS expired/invalid choices and enquiry flow with tracking rejected');
     // A real navigation through the package must preserve attribution without leaking

@@ -118,6 +118,8 @@ blockquote footer span {color:var(--muted)}
 .contact-links a:hover {text-decoration:underline}
 .contact-links svg {color:var(--red);width:22px;height:22px}
 .contact-links .whatsapp-button svg {color:#097649}
+.hero .whatsapp-button svg {color:#53e28d;width:22px;height:22px;flex:none}
+.hero .whatsapp-button:hover {background:#25d3661a;border-color:#53e28d}
 .contact-form {background:var(--mist);position:relative}
 .form-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .contact-form label {min-width:0;font-weight:620;font-size:14px}
@@ -248,8 +250,11 @@ body .cookie-banner h2 {font-family:var(--heading)}
   .contact-links a {font-size:14px}
   .card,.profile,blockquote,.contact-form {padding:21px}
 }
+@media (max-width:490px), (min-width:801px) and (max-width:990px) {
+  .hero .wa-prefix {display:none}
+}
 @media (max-width:360px) {
-  .call-label {display:none}
+
   #top .btn {font-size:12px;gap:6px;padding-inline:9px}
   .website-hero .buttons .btn {flex:1 1 100%}
   .person strong {font-size:19px}
