@@ -1,13 +1,17 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+/* Match the web fonts during the first paint, especially the two-line hero. */
+@font-face{font-family:HeadingFallback;src:local("Arial Bold");font-weight:700 800;size-adjust:96%}
+@font-face{font-family:BodyFallback;src:local("Arial");size-adjust:107%}
+@font-face{font-family:BodyFallback;src:local("Arial Bold");font-weight:600 900;size-adjust:104%}
 :root {
   --ink:#0b1220; --slate:#152238; --muted:#526078; --line:#dce3ed;
   --mist:#f6f8fc; --red:#c62615; --light:#c4d0e2; --signal:#ff6554;
-  --heading:Manrope,Arial,sans-serif;
+  --heading:Manrope,HeadingFallback,Arial,sans-serif;
 }
 * {box-sizing:border-box}
 html {scroll-padding-top:80px;scroll-behavior:smooth}
-body {margin:0;color:var(--ink);background:white;font:16px/1.65 Inter,Arial,sans-serif}
+body {margin:0;color:var(--ink);background:white;font:16px/1.65 Inter,BodyFallback,Arial,sans-serif}
 .wrap {width:min(1200px,88%);margin-inline:auto}
 main section {padding:clamp(72px,7.2vw,112px) 0}
 h1,h2,h3,p,blockquote {margin:0}
@@ -50,7 +54,7 @@ button {font:inherit;cursor:pointer}
 .hero .kicker,.hero .tag,.why .kicker,.special .kicker {color:#d7e2f2}
 .hero .kicker:before,.why .kicker:before,.special .kicker:before {background:var(--signal)}
 .hero .kicker {margin-bottom:24px}
-.hero h1 span {display:block}
+.hero h1 span {display:block;text-wrap:wrap}
 h1 i {color:var(--signal);font-style:normal}
 .hero-copy {color:var(--light);font-size:clamp(17px,1.38vw,20px);line-height:1.65;max-width:535px;margin-top:23px;text-wrap:pretty}
 .hero-copy a {text-decoration-color:#879bb6}
@@ -138,7 +142,7 @@ blockquote footer span {color:var(--muted)}
 .footer .wrap {padding:40px 0;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #ffffff26}
 .footer img {display:block;filter:brightness(0) invert(1)}
 body .site-cookie-links {padding:20px}
-body .cookie-banner {font-family:Inter,Arial,sans-serif;border-radius:14px}
+body .cookie-banner {font-family:Inter,BodyFallback,Arial,sans-serif;border-radius:14px}
 body .cookie-banner h2 {font-family:var(--heading)}
 
 /* Website portfolio */

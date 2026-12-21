@@ -1,4 +1,14 @@
+{{- $desktop := resources.Get "squeeze-desktop.jpg" -}}
+{{- $mobile := resources.Get "squeeze-mobile.jpg" -}}
+{{- $small := $desktop.Resize "600x webp q85" -}}
+{{- $large := $desktop.Resize "1024x webp q85" -}}
+{{- $phone := $mobile.Resize "260x webp q84" -}}
 <div class="devices">
-  <div class="desktop"><img src="/assets/squeeze-desktop.jpg" width="1280" height="870" alt="Squeeze³ juice bar website, designed by Rowan Grove" {{ if . }}loading="lazy"{{ end }}></div>
-  <div class="mobile"><img src="/assets/squeeze-mobile.jpg" width="390" height="820" alt="Mobile view of the Squeeze³ homepage" {{ if . }}loading="lazy"{{ end }}></div>
+  <div class="desktop">
+    <img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}"
+         srcset="{{ $small.RelPermalink }} 600w, {{ $large.RelPermalink }} 1024w"
+         sizes="{{ if . }}(max-width: 800px) 60vw, 280px{{ else }}(max-width: 800px) min(78vw, 404px), min(38vw, 500px){{ end }}"
+         alt="Squeeze³ juice bar website, designed by Rowan Grove" {{ if . }}loading="lazy"{{ end }}>
+  </div>
+  <div class="mobile"><img src="{{ $phone.RelPermalink }}" width="{{ $phone.Width }}" height="{{ $phone.Height }}" alt="Mobile view of the Squeeze³ homepage" {{ if . }}loading="lazy"{{ end }}></div>
 </div>
