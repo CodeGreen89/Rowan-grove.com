@@ -90,8 +90,9 @@ app.http("contact", {
           plainText
         }
       });
-      await poller.pollUntilDone();
-      return json(200, { message: "Your message has been sent." });
+      const result = await poller.pollUntilDone();
+      if (result.status !== "Succeeded") throw new Error("Email send did not succeed.");
+      return json(200, { sent: true, message: "Your message has been sent." });
     } catch (error) {
       context.error("Contact email failed", error);
       return json(500, { message: "Your message could not be sent. Please email or call us instead." });

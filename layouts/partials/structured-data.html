@@ -1,0 +1,59 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.rowan-grove.com/#business",
+      "name": "Rowan Grove IT",
+      "legalName": "Rowan Grove IT Ltd",
+      "url": "https://www.rowan-grove.com/",
+      "logo": "https://www.rowan-grove.com/favicon-512x512.png",
+      "email": "james@rowan-grove.com",
+      "telephone": "+44 7947 780155",
+      "address": {"@type":"PostalAddress","addressRegion":"North Yorkshire","addressCountry":"GB"},
+      "areaServed": {"@type":"Country","name":"United Kingdom"}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.rowan-grove.com/#website",
+      "url": "https://www.rowan-grove.com/",
+      "name": "Rowan Grove IT",
+      "alternateName": ["Rowan Grove", "Rowan Grove IT Ltd"],
+      "inLanguage": "en-GB",
+      "publisher": {"@id":"https://www.rowan-grove.com/#business"}
+    }
+    {{ if eq .Section "websites" }},
+    {
+      "@type": "Service",
+      "@id": "{{ .Permalink }}#service",
+      "url": "{{ .Permalink }}",
+      "name": "{{ .Title }}",
+      "serviceType": "Website design, hosting and maintenance",
+      "provider": {"@id":"https://www.rowan-grove.com/#business"},
+      "areaServed": [
+        {"@type":"Country","name":"United Kingdom"},
+        {"@type":"AdministrativeArea","name":"North Yorkshire"},
+        {"@type":"City","name":"York"}
+      ],
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ .Permalink }}",
+        "description": "£49 per month for 12 months (£588 total), then rolling monthly at £49. No setup fee. Domain costs are separate.",
+        "priceSpecification": {
+          "@type":"UnitPriceSpecification", "price":49, "priceCurrency":"GBP",
+          "unitText":"month", "billingDuration":"P12M"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":{"@type":"WebPage","@id":"{{ .Site.Home.Permalink }}","name":"Home"}},
+        {"@type":"ListItem","position":2,"name":"{{ .Title }}","item":{"@type":"WebPage","@id":"{{ .Permalink }}","name":"{{ .Title }}"}}
+      ]
+    }
+    {{ end }}
+  ]
+}
+</script>

@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const tagId = 'AW-18639802404';
+  const labels = document.currentScript.dataset;
   const storageKey = 'rg-ad-measurement-v1';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const denied = {ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
@@ -21,7 +22,9 @@
   function readChoice() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (saved && ['accepted','rejected'].includes(saved.choice) && Number.isFinite(saved.at) && saved.at <= Date.now() && Date.now()-saved.at < lifetime) return saved.choice;
+      // Earlier opt-ins covered visits only. Keep rejections and ask before measuring enquiries.
+      const valid = saved && (saved.choice === 'rejected' || (saved.choice === 'accepted' && saved.enquiries === true));
+      if (valid && Number.isFinite(saved.at) && saved.at <= Date.now() && Date.now()-saved.at < lifetime) return saved.choice;
       if (saved) localStorage.removeItem(storageKey);
     } catch (_) { /* Without storage, ask on each page and remain blocked. */ }
     return null;
@@ -38,9 +41,45 @@
       });
     });
   }
+  // Keep attribution on the offer and enquiry routes only. Never decorate external links.
+  function carryCampaign() {
+    const source = new URLSearchParams(location.search);
+    const keys = ['utm_source','utm_medium','utm_campaign','utm_id','utm_content','utm_term','gclid','gbraid','wbraid'];
+    for (const link of document.links) {
+      if (link.origin !== location.origin) continue;
+      if (link.pathname !== '/websites/' && !(link.pathname === '/' && link.hash === '#contact')) continue;
+      if (link.pathname === location.pathname) continue;
+      const target = new URL(link.href);
+      for (const key of keys) {
+        const value = source.get(key);
+        if (value && value.length <= 200 && !target.searchParams.has(key)) target.searchParams.set(key,value);
+      }
+      link.href = target.pathname + target.search + target.hash;
+    }
+  }
+  function measure(method) {
+    if (choice !== 'accepted' || !loaded) return;
+    const service = location.pathname.startsWith('/websites') || new URLSearchParams(location.search).get('service') === 'websites'
+      ? 'websites' : 'general';
+    const details = {method, service, transport_type:'beacon'};
+    window.gtag('event',method === 'form' ? 'generate_lead' : 'contact_click',details);
+    const label = labels[method];
+    if (label && /^[a-zA-Z0-9_-]+$/.test(label)) {
+      window.gtag('event','conversion',{...details,send_to:tagId+'/'+label});
+    }
+  }
+  document.getElementById('contact-form')?.addEventListener('enquiry-sent',()=>measure('form'));
+  document.addEventListener('click',function (event) {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented) return;
+    if (link.origin === 'https://wa.me') measure('whatsapp');
+    else if (link.protocol === 'tel:') measure('phone');
+    else if (link.protocol === 'mailto:') measure('email');
+  });
   function enableMeasurement() {
     if (loaded) return;
     loaded = true;
+    carryCampaign();
     window.gtag('consent','update',granted);
     window.gtag('js',new Date());
     window.gtag('config',tagId,{allow_ad_personalization_signals:false,allow_google_signals:false});
@@ -75,7 +114,7 @@
   banner.querySelectorAll('[data-cookie-choice]').forEach(function (button) {
     button.addEventListener('click',function () {
       const next = button.dataset.cookieChoice;
-      try {localStorage.setItem(storageKey,JSON.stringify({choice:next,at:Date.now()}));} catch (_) {}
+      try {localStorage.setItem(storageKey,JSON.stringify({choice:next,at:Date.now(),enquiries:next === 'accepted'}));} catch (_) {}
       apply(next);
     });
   });

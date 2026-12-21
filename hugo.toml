@@ -1,9 +1,17 @@
 baseURL = 'https://www.rowan-grove.com/'
-languageCode = 'en-gb'
-title = 'Rowan Grove IT | Small Business IT Support'
+locale = 'en-GB'
+title = 'Small Business IT Support & Websites | Rowan Grove IT'
+# The starter post has no published section or page template.
+ignoreFiles = ['/content/posts$']
 disableKinds = ['page', 'taxonomy', 'term', 'RSS']
 [params]
-description = 'Professional websites for small businesses across the UK, plus Microsoft 365, cloud and IT support from Rowan Grove in North Yorkshire.'
+description = 'Rowan Grove IT provides small businesses with IT support, Microsoft 365 and managed websites across the UK, with onsite help in North Yorkshire.'
+[params.ads]
+# Add the respective Google Ads conversion labels when issued.
+form = ''
+whatsapp = ''
+phone = ''
+email = ''
 [sitemap]
 changefreq = 'monthly'
 priority = 0.8
