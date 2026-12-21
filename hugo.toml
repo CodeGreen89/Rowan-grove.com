@@ -7,11 +7,11 @@ disableKinds = ['page', 'taxonomy', 'term', 'RSS']
 [params]
 description = 'Rowan Grove IT provides small businesses with IT support, Microsoft 365 and managed websites across the UK, with onsite help in North Yorkshire.'
 [params.ads]
-# Add the respective Google Ads conversion labels when issued.
-form = ''
-whatsapp = ''
-phone = ''
-email = ''
+# Primary: successful form submission; secondary: aggregate contact-link clicks (not confirmed enquiries).
+form = 'xNiwCIj6ktEdEKSgk7hF'
+whatsapp = 'PMm3CIv6ktEdEKSgk7hF'
+phone = 'PMm3CIv6ktEdEKSgk7hF'
+email = 'PMm3CIv6ktEdEKSgk7hF'
 [sitemap]
 changefreq = 'monthly'
 priority = 0.8
