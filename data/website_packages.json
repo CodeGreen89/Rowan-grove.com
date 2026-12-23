@@ -1,0 +1,44 @@
+{
+  "plans": [
+    {
+      "key": "essential",
+      "name": "Essential",
+      "pages": 10,
+      "build": 0,
+      "monthly": 49,
+      "months": 12,
+      "edits": 3,
+      "suits": "A smaller site that needs occasional updates",
+      "query": ""
+    },
+    {
+      "key": "plus",
+      "name": "Plus",
+      "pages": 15,
+      "build": 200,
+      "monthly": 75,
+      "months": 12,
+      "edits": 5,
+      "suits": "A business with more services or regular changes to existing pages",
+      "query": "&plan=plus"
+    },
+    {
+      "key": "managed",
+      "name": "Managed",
+      "pages": 20,
+      "build": 625,
+      "monthly": 125,
+      "months": 12,
+      "prepaid": 1250,
+      "hours": 1,
+      "suits": "Organisations that want us to publish news, events and projects",
+      "query": "&plan=publishing"
+    }
+  ],
+  "charity": {
+    "build": 500,
+    "monthly": 100,
+    "prepaid": 1000,
+    "months": 12
+  }
+}

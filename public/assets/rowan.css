@@ -274,3 +274,16 @@ body .cookie-banner h2 {font-family:var(--heading)}
   html {scroll-behavior:auto}
   *,*::before,*::after {transition:none!important;animation:none!important}
 }
+
+/* Website package comparison */
+#packages,#charities,#included,#domain,[id^="plan-"] {scroll-margin-top:110px}
+.package-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.package-card {min-width:0}
+.package-card h4 {font-size:1rem;line-height:1.5}
+.package-card p,.charity-pricing p {overflow-wrap:anywhere}
+.package-price {font-size:1.25rem}
+#plan-plus {border:2px solid #39604b}
+#charities {background:#f3f6f2}
+.package-card .btn {white-space:normal;text-align:center}
+a:focus-visible,button:focus-visible {outline:3px solid #935600;outline-offset:4px}
+@media(max-width:900px) {.package-grid {grid-template-columns:1fr}}

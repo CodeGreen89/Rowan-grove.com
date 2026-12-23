@@ -55,7 +55,35 @@ const routes = JSON.parse(read('staticwebapp.config.json')).routes;
       assert.equal(service.provider['@id'],org['@id']);
       const price=service.offers.priceSpecification;
       assert.deepEqual([price.price,price.priceCurrency,price.billingDuration],[49,'GBP','P12M']);
-      for(const term of ['£49/month','£588 total','No setup fee','rolling monthly','20 standard pages','three small content updates','£20 per year']) assert.ok(info.text.includes(term),term);
+      for(const term of ['£49/month','£588 total','No setup fee','rolling monthly','£20 per year']) assert.ok(info.text.includes(term),term);
+      assert.equal(service.offers.name,'Essential');
+      const packageInfo=await page.evaluate(()=>({
+        cards:[...document.querySelectorAll('.package-card')].map(el=>({id:el.id,text:el.textContent,data:{...el.dataset},link:el.querySelector('.btn').getAttribute('href')})),
+        charity:{text:document.querySelector('#charities').textContent,data:{...document.querySelector('.charity-pricing').dataset},link:document.querySelector('#charities .btn').getAttribute('href')}
+      }));
+      assert.equal(packageInfo.cards.length,3);
+      const expected=[['essential',10,0,49,588,'three',''],['plus',15,200,75,1100,'five','&plan=plus'],['managed',20,625,125,2125,null,'&plan=publishing']];
+      for(const [i,[key,pages,build,monthly,total,edits,query]] of expected.entries()) {
+        const card=packageInfo.cards[i];
+        assert.equal(card.id,'plan-'+key);
+        assert.deepEqual([+card.data.pages,+card.data.build,+card.data.monthly,+card.data.months],[pages,build,monthly,12]);
+        assert.equal(build+12*monthly,total);
+        for(const text of [`${pages} standard pages`,`£${monthly}/month`,new Intl.NumberFormat('en-GB').format(total),'12-month term','Domain costs are separate'])assert.ok(card.text.includes(text),key+': '+text);
+        assert.equal(card.link,'/?service=websites'+query+'#contact');
+        if(build)assert.ok(card.text.includes(`£${build} one-off build`) && card.text.includes('No repeat build fee'));
+        if(edits) {
+          assert.ok(card.text.includes(edits+' small content updates included per month'));
+          assert.ok(card.text.includes('A single email can contain several changes'));
+          assert.ok(card.text.includes('No rollover'));
+          assert.doesNotMatch(card.text,/one hour|visitor journeys|prepaid/);
+        } else for(const text of ['one hour','No rollover','two agreed visitor journeys','Separately from this hour','£1250','£1875']) assert.ok(card.text.replaceAll(',','').includes(text),text);
+      }
+      assert.ok(packageInfo.cards[1].text.includes('£900 over 12 months'));
+      const charity=packageInfo.charity;
+      assert.deepEqual([+charity.data.build,+charity.data.monthly,+charity.data.prepaid,+charity.data.months],[500,100,1000,12]);
+      assert.equal(500+12*100,1700); assert.equal(500+1000,1500); assert.equal(12*100-1000,200);
+      for(const text of ['registered UK charities','charity name and registration number','20 standard pages','one hour','no rollover','£500','£100/month','£1,000','£1,700','£1,500','£200 less','No repeat build fee'])assert.ok(charity.text.includes(text),text);
+      assert.equal(charity.link,'/?service=websites&plan=charity#contact');
       assert.deepEqual(byType('BreadcrumbList').itemListElement.map(x=>[x.position,x.item['@id']]),[[1,base],[2,url]]);
     }
     assert.equal(titles.size,urls.length);

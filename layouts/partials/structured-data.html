@@ -39,9 +39,10 @@
       "offers": {
         "@type": "Offer",
         "url": "{{ .Permalink }}",
-        "description": "£49 per month for 12 months (£588 total), then rolling monthly at £49. No setup fee. Domain costs are separate.",
+        "name": "Essential",
+        "description": "Essential: up to {{ (index hugo.Data.website_packages.plans 0).pages }} standard pages at launch using supplied content, three small updates per month, no rollover. £49 per month for 12 months (£588 total), then rolling monthly at £49. No setup fee. Domain costs are separate.",
         "priceSpecification": {
-          "@type":"UnitPriceSpecification", "price":49, "priceCurrency":"GBP",
+          "@type":"UnitPriceSpecification", "price":{{ (index hugo.Data.website_packages.plans 0).monthly }}, "priceCurrency":"GBP",
           "unitText":"month", "billingDuration":"P12M"
         }
       }

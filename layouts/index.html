@@ -40,7 +40,7 @@
     <article class="card web">
       {{ partial "devices.html" true }}
       <h3><a href="/websites/">Small Business Websites</a></h3>
-      <p><span class="price">£49<small>/month</small></span> with no setup fee. Build, hosting, maintenance and up to three small updates per month included. Initial 12-month term (£588), then rolling monthly at £49/month. Domain costs are separate.</p><p><a class="more" href="/websites/">View website package {{ partial "icon.html" "arrow" }}</a></p>
+      <p><span class="price">£49<small>/month</small></span> for Essential, up to {{ (index hugo.Data.website_packages.plans 0).pages }} standard pages at launch, with no setup fee. Build, hosting, maintenance and up to three small updates per month included. Initial 12-month term (£588), then rolling monthly at £49/month. Domain costs are separate.</p><p><a class="more" href="/websites/">Compare website packages {{ partial "icon.html" "arrow" }}</a> · <a href="/websites/#charities">Charity pricing</a></p>
     </article>
     <article class="card cloud">
       <div class="service-icon">{{ partial "icon.html" "cloud" }}</div>
@@ -95,8 +95,14 @@
   const status=document.getElementById('form-status');
   const started=document.getElementById('contact-started-at');
   const button=form.querySelector('button[type="submit"]');
-  const websiteEnquiry=new URLSearchParams(window.location.search).get("service")==="websites";
-  document.getElementById("website-service-label").hidden=!websiteEnquiry;
+  const params=new URLSearchParams(window.location.search);
+  const websiteEnquiry=params.get("service")==="websites";
+  const plans={plus:"Plus",publishing:"Managed",charity:"Managed — Registered charity rate"};
+  const key=params.get("plan");
+  const enquiryName=Object.hasOwn(plans,key)?plans[key]:"Small Business Websites";
+  const label=document.getElementById("website-service-label");
+  label.hidden=!websiteEnquiry;
+  label.querySelector("strong").textContent=enquiryName;
   started.value=Date.now();
   form.addEventListener('submit',async function(event){
     event.preventDefault();
@@ -106,7 +112,7 @@
     if(!form.checkValidity()){form.reportValidity();return}
     button.disabled=true;button.textContent='Sending…';
     const payload=Object.fromEntries(new FormData(form).entries());
-    if(websiteEnquiry)payload.message="Service: Small Business Websites\n\n"+payload.message;
+    if(websiteEnquiry)payload.message="Service: "+enquiryName+"\n\n"+payload.message;
     try{
       const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const result=await response.json().catch(()=>({}));

@@ -12,16 +12,17 @@
     <div class="hero-content">
     <nav class="tag" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Websites</nav>
     <h1>{{ .Title }}</h1>
-    <p class="hero-copy"><strong>£49/month. No setup fee.</strong><br>Initial 12-month term (£588 total), then a rolling monthly contract at £49/month. Domain costs are separate.</p>
-    <p class="hero-copy">Based in North Yorkshire, we build and look after websites for tradespeople and small businesses in York and across the UK. One monthly price covers design, hosting, maintenance and small updates.</p>
+    <p class="hero-copy"><strong>Up to {{ (index hugo.Data.website_packages.plans 0).pages }} standard pages for £{{ (index hugo.Data.website_packages.plans 0).monthly }} a month</strong><br>Essential: £49/month. No setup fee.<br>Initial 12-month term (£588 total), then a rolling monthly contract at £49/month. Domain costs are separate.</p>
+    <p class="hero-copy">Based in North Yorkshire, we build and look after websites for small businesses and charities in York and across the UK. Choose a package for design, hosting, maintenance and content updates.</p>
     <div class="buttons">
       <a class="btn primary" href="/?service=websites#contact">Ask about a website</a>
-      <a class="btn secondary" href="#included">What’s included</a>
+      <a class="btn secondary" href="#packages">Compare packages</a><a class="btn secondary" href="#charities">Charity pricing</a>
     </div>
   </div>
     {{ partial "devices.html" false }}
   </div>
 </section>
+{{ partial "website-packages.html" . }}
 <section class="portfolio-example" aria-labelledby="squeeze-project">
   <div class="wrap">
     <article class="portfolio-card">
@@ -49,12 +50,10 @@
     <p class="kicker">Your managed website</p>
     <h2>What's included</h2>
     <ul class="website-inclusions">
-      <li>Design and build of up to 20 standard pages, using the text and images you supply. The layout adapts to phones, tablets and computers.</li>
-      <li><strong>Hosting and ongoing maintenance.</strong> Monthly invoices are provided to help you claim eligible website costs as a business expense.</li>
-      <li>Search-friendly pages and structured business information to support discovery by search engines and AI search tools.</li>
-      <li>Up to three small content updates per month on existing pages. For example, ask us to change your opening hours, swap a photo or update a price.</li>
-    </ul>
-    <p class="website-fine-print">Unused updates do not roll over. New pages after launch, redesigns, online shops and custom features are quoted separately.</p>
+<li>Responsive design and build using supplied text and images, adapted to phones, tablets and computers. Launch page limits are shown in each plan.</li>
+<li>Hosting and technical maintenance.</li><li>Basic on-page search setup and structured business information.</li>
+<li>Simple links to existing donation, event and volunteer services.</li></ul>
+<p>Bulk archive migration, copywriting, bespoke integrations, shops, portals, complex forms, a self-editing CMS and work outside the allowance are quoted separately. Domain costs are separate from all package totals.</p>
   </div>
 </section>
 <section>
@@ -66,7 +65,7 @@
     <h3 id="domain">Your domain name</h3>
     <p>Use a domain you already own, or ask us to arrange one. Domains are not included in the monthly price. A standard .co.uk domain is £20 per year for registration or renewal, subject to availability. Other extensions and premium names are quoted separately.</p>
     <h3>After the first 12 months</h3>
-    <p>Your service continues on a rolling monthly contract at £49/month, including hosting, maintenance and the same update allowance.</p>
+    <p>Essential continues rolling monthly at £49/month. Plus continues at £75/month (£900 over 12 months), with no repeat build fee. Managed ongoing support is £125/month or £1,250 for a further year; the registered charity rate is £100/month or £1,000 for a further year. The Managed build fee does not repeat.</p>
     <div class="buttons">
       <a class="btn primary" href="/?service=websites#contact">Ask about a website</a>
       <a class="btn secondary" href="https://wa.me/447947780155">Message on WhatsApp</a>
